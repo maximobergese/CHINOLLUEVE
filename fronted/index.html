@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPA Temperaturas</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <!-- date-fns -->
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.28.0/dist/date-fns.min.js"></script>
+    <!-- Adaptador Chart.js para fechas -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@2.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <script>
+        const token = localStorage.getItem('token');
+        if (!token) window.location.href = 'login.html';
+    </script>
+
+    <header>
+        <div>
+            <h1 class="titulo">ChinoLlueve</h1>
+        </div>
+        <div>
+            <span id="userDisplay"></span>
+            <button onclick="window.location.href='historico.html'">Ver registros</button>
+            <button id="logoutBtn">Salir</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="cards" class="cards"></section>
+        <section class="charts">
+            <div class="chart-card">
+                <h2>Temperatura promedio por ciudad</h2>
+                <canvas id="tempChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>Evolución de temperaturas (últimas 48hs)</h2>
+                <div id="lineWrapper">
+                    <canvas id="lineChart"></canvas>
+                    <div id="noDataMessage" class="no-data" style="display:none;">
+                        No hay datos en las últimas 48 horas
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        const username = localStorage.getItem('username');
+        document.getElementById('userDisplay').textContent = `Hola, ${username || 'desconocido'}`;
+    </script>
+</body>
+</html>

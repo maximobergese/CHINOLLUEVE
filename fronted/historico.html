@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registros Históricos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <script>
+        const token = localStorage.getItem('token');
+        if (!token) window.location.href = 'login.html';
+    </script>
+
+    <header>
+        <h1>Registro temperaturas</h1>
+        <button onclick="window.location.href='index.html'">Volver</button>
+    </header>
+
+    <main>
+        <section class="filters">
+            <label for="cityFilterTable" class="city">Ciudad:</label>
+            <select id="cityFilterTable" class="selectCity">
+                <option value="all">Todas</option>
+            </select>
+            <button id="applyFiltersTable">Aplicar</button>
+        </section>
+
+        <table id="tempTable">
+            <thead>
+                <tr>
+                    <th>Ciudad</th>
+                    <th>Temperatura (°C)</th>
+                    <th>Fecha y Hora</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <button id="backToTop">↑</button>
+    </main>
+
+    <script>
+        // Mostrar usuario
+        const username = localStorage.getItem('username');
+        document.getElementById('userDisplay').textContent = `Usuario: ${username || 'desconocido'}`;
+    </script>
+    <script src="historico.js"></script>
+</body>
+
+</html>

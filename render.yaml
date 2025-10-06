@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: rest-api
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "node api.js"
+    healthCheckPath: /health
+    envVars:
+      - key: MONGO_URI
+        value: "mongodb+srv://maxibergese_db_user:maximo1234@cluster0.c8nvgll.mongodb.net/temperaturas?retryWrites=true&w=majority&appName=Cluster0"
+      - key: REST_API_URL
+        value: "https://rest-api.onrender.com" # Render asignará esta URL al desplegar
+
+  - type: web
+    name: webhook
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "node webhook.js"
+    healthCheckPath: /health
+    envVars:
+      - key: REST_API_URL
+        value: "https://rest-api.onrender.com" # apuntando a la API desplegada
+      - key: WEBHOOK_URL
+        value: "https://webhook.onrender.com/webhook" # URL del webhook después del deploy
+
+  - type: web
+    name: server
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "node server.js"
+    healthCheckPath: /health
+    envVars:
+      - key: MONGO_URI
+        value: "mongodb+srv://maxibergese_db_user:maximo1234@cluster0.c8nvgll.mongodb.net/temperaturas?retryWrites=true&w=majority&appName=Cluster0"
+      - key: JWT_SECRET
+        value: "miclavesecreta123"
+      - key: WEBHOOK_URL
+        value: "https://webhook.onrender.com/webhook" # mismo webhook que arriba
+
+  - type: background
+    name: client
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "node client.js"
+    envVars:
+      - key: WS_SERVER_URL
+        value: "wss://server.onrender.com" # se conecta al servidor WS desplegado
+      - key: WEATHER_API_KEY
+        value: "4aceebd1db16948bb5baed5106a7ffe3"

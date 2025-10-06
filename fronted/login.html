@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Chinollueve - Login</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="styleslogin.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Inicio de Sesión - Chinollueve</h1>
+
+        <div class="card">
+            <!-- Login -->
+            <div id="loginSection">
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <input type="text" id="loginUsername" placeholder="Usuario" required>
+                    <input type="password" id="loginPassword" placeholder="Contraseña" required>
+                    <button type="submit" class="btn btn-login">Iniciar Sesión</button>
+                </form>
+                <p class="toggle">¿No tienes cuenta? <span id="showRegister">Regístrate</span></p>
+            </div>
+
+            <!-- Registro -->
+            <div id="registerSection" style="display:none;">
+                <h2>Registro</h2>
+                <form id="registerForm">
+                    <input type="text" id="regUsername" placeholder="Usuario" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="password" id="regPassword" placeholder="Contraseña" required>
+                    <button type="submit" class="btn btn-register">Registrar</button>
+                </form>
+                <p class="toggle">¿Ya tienes cuenta? <span id="showLogin">Inicia sesión</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+/* General */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+}
+
+/* Cards */
+.card {
+    background: #fff;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Forms */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    margin-bottom: 15px;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+}
+
+/* Buttons */
+.btn {
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 10px;
+}
+
+.btn-login {
+    background: #667eea;
+    color: #fff;
+}
+
+.btn-login:hover {
+    background: #5563c1;
+}
+
+.btn-protected {
+    background: #4CAF50;
+    color: #fff;
+}
+
+.btn-protected:hover {
+    background: #3e8e41;
+}
+
+.btn-logout {
+    background: #f44336;
+    color: #fff;
+}
+
+.btn-logout:hover {
+    background: #c0392b;
+}
+
+/* Response */
+#response {
+    background: #f1f1f1;
+    padding: 10px;
+    border-radius: 8px;
+    word-wrap: break-word;
+    font-size: 14px;
+    color: #333;
+    margin-top: 10px;
+}
+
+.toggle {
+    text-align: center;
+    color: #666;
+    margin-top: 10px;
+}
+
+.toggle span {
+    color: #667eea;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.btn-register {
+    background: #764ba2;
+    color: #fff;
+}
+
+.btn-register:hover {
+    background: #5b3580;
+}
+

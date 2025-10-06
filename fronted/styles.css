@@ -1,0 +1,189 @@
+body {
+    margin: 0;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background: #e0e2e9;
+    color: #2f3640;
+    background-image: url("fondo.png"); /* reemplazá con tu archivo */
+    background-size: cover;  /* ajusta la imagen para cubrir todo */
+    background-position: center; /* centrada */
+    background-attachment: fixed; /* opcional, efecto de "fondo fijo" */
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #31416c;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+}
+
+header h1 {
+    margin: 0;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+}
+
+/* BOTONES */
+button {
+    background: #dd2a0f;
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+button:hover {
+    background: #ba240d;
+}
+
+/* TARJETAS */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem;
+}
+
+.card {
+    flex: 1 1 200px;
+    background: rgba(255, 255, 255, 0.945);
+    padding: 2px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* GRÁFICOS */
+.charts {
+    margin: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.chart-card {
+    flex: 1 1 450px;
+    max-width: 805px;
+    background: rgba(255, 255, 255, 0.973);
+    padding: 2px 1px;
+    border-radius: 5px;
+}
+
+.chart-card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    color: #273c75;
+}
+
+canvas {
+    margin-top: 1rem;
+    background: rgba(255, 255, 255, 0);
+    padding: 1rem;
+    border-radius: 8px;
+    width: 100% !important;
+    height: 355px !important;
+    display: block;
+    margin: auto;
+}
+
+#lineWrapper {
+    position: relative;
+}
+
+.no-data {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: #666;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+}
+
+/* PAGINA REGISTROS */
+
+.city{
+    font-weight: bold;
+    font-size: 17px;
+    color:black;
+}
+
+.selectCity{
+    background: #f5f5f5;
+    color: rgb(0, 0, 0);
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 15px;
+}
+
+/* TABLA REGISTROS */
+table {
+    width: 90%;
+    margin: 2rem auto;
+    border-collapse: separate;
+    background-color: #f1f1f1bc;
+    border-top-right-radius: 5px;
+    border-top-left-radius: 5px;
+}
+
+th, td {
+    padding: 12px 16px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.952);
+}
+
+th {
+    background: #273c75;
+    color: white;
+    font-weight: bold;
+    border-top-right-radius: 5px;
+    border-top-left-radius: 5px;
+}
+
+tbody tr:nth-child(even) td {
+    background: #f1f2f6;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem auto;
+}
+
+/* BOTON VOLVER ARRIBA */
+#backToTop {
+    display: block;
+    margin: 2rem auto;
+    padding: 0.8rem 1.5rem;
+    background: #273c75;
+    color: #e0e2e9;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#backToTop:hover {
+    background: #192a56;
+}
+
+#userDisplay{
+    margin-right: 20px;
+    font-weight: bold;
+}
