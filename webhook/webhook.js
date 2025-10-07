@@ -7,12 +7,12 @@ const axios = require('axios');
 const app = express();
 app.use(bodyParser.json());
 
-// Health check
+// Health check.
 app.get('/health', (req, res) => {
     res.status(200).send('OK');
 });
 
-// Webhook
+// Webhook.
 app.post('/webhook', async (req, res) => {
     console.log('Webhook recibió datos:', req.body);
 
@@ -20,7 +20,7 @@ app.post('/webhook', async (req, res) => {
         const url = `${process.env.REST_API_URL}/api/temperaturas`;
         console.log("Enviando a:", url);
 
-        // Esperar la respuesta
+        // Esperar la respuesta.
         const response = await axios.post(url, req.body);
         console.log('Webhook -> API REST:', response.data || response.status);
 

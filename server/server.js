@@ -15,7 +15,8 @@ const axios = require("axios");
 const app = express();
 
 // Middleware
-app.use(bodyParser.json());
+app.use(bodyParser.json()); // Permite recibir datos JSON.
+// Configura cors para recibir solicitudes desde cualq origen.
 app.use(
     cors({
         origin: "*",
@@ -35,7 +36,7 @@ mongoose
     .then(() => console.log("✅ Conectado a MongoDB Atlas"))
     .catch((err) => console.error("❌ Error al conectar a MongoDB:", err));
 
-// Modelo de usuario.
+// Modelo de usuario, esquema del usuario para registro y login.
 const userSchema = new mongoose.Schema({
     username: { type: String, required: true, unique: true },
     email: { type: String, required: true, unique: true },
@@ -43,7 +44,7 @@ const userSchema = new mongoose.Schema({
 });
 const User = mongoose.model("user", userSchema);
 
-// Servir SPA de temperaturas como estática.
+// Servir SPA de temperaturas desde la carpeta frontend.
 app.use(
     "/temperaturas",
     express.static(path.join(__dirname, "../proyecto-temperaturas/frontend"))
@@ -150,7 +151,7 @@ wss.on("connection", (ws) => {
             console.error("❌ Error procesando mensaje:", err.message);
         }
     });
-
+// Evento cuando el WS client se desconecta.
     ws.on("close", () => {
         console.log("WS Client desconectado");
     });

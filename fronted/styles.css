@@ -3,10 +3,10 @@ body {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     background: #e0e2e9;
     color: #2f3640;
-    background-image: url("fondo.png"); /* reemplazá con tu archivo */
-    background-size: cover;  /* ajusta la imagen para cubrir todo */
-    background-position: center; /* centrada */
-    background-attachment: fixed; /* opcional, efecto de "fondo fijo" */
+    background-image: url("fondo.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
     margin: 0;
     padding: 0;
 }
@@ -111,7 +111,6 @@ canvas {
 }
 
 /* PAGINA REGISTROS */
-
 .city{
     font-weight: bold;
     font-size: 17px;
