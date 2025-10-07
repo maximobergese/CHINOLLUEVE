@@ -74,12 +74,12 @@ input:focus {
 }
 
 .btn-login {
-    background: #667eea;
+    background: #246e8c;
     color: #fff;
 }
 
 .btn-login:hover {
-    background: #5563c1;
+    background: #1f5a72;
 }
 
 .btn-protected {
@@ -118,18 +118,18 @@ input:focus {
 }
 
 .toggle span {
-    color: #667eea;
+    color: #246e8c;
     cursor: pointer;
     font-weight: bold;
     text-decoration: underline;
 }
 
 .btn-register {
-    background: #764ba2;
+    background: #246e8c;
     color: #fff;
 }
 
 .btn-register:hover {
-    background: #5b3580;
+    background: #216078;
 }
 
